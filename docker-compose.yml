@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: vetlaudos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vetlaudos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - vetlaudos_data:/var/lib/postgresql/data
+volumes:
+  vetlaudos_data:

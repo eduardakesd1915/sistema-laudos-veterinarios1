@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VetLaudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16324f;--navy2:#0f2744;--teal:#1fa89a;--teal2:#4fd1c5;--bg:#fff;--soft:#f0f4f8;--ink:#16324f;--mute:#6b7c93;--line:#d9e2ec;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3,.brand b{font-family:'Space Grotesk','DM Sans',sans-serif;letter-spacing:-.02em}
+button,input{font:inherit}
+.view{display:none}.view.on{display:block}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* auth */
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero{position:relative;overflow:hidden;color:#fff;padding:54px 110px 40px 110px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,var(--navy2) 30%,#16556a 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:28px 28px;opacity:.5}
+.hero>*{position:relative}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--teal);display:grid;place-items:center;box-shadow:0 8px 20px rgba(31,168,154,.4)}
+.logo svg{width:24px;height:24px}
+.brand b{font-size:24px;display:block;line-height:1}.brand b span{color:var(--teal)}
+.brand small{font-size:10px;letter-spacing:.18em;color:#9fb3c8;text-transform:uppercase}
+.tag{display:flex;gap:8px;align-items:center;color:var(--teal2);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.02;margin:18px 0;font-weight:600;max-width:520px}
+.hero p{color:#b6c6d8;font-size:17px;line-height:1.7;max-width:480px;margin:0 0 36px}
+.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 24px;max-width:536px}
+.mini .top{display:flex;gap:14px;align-items:center}
+.mini .ic{width:46px;height:46px;border-radius:12px;background:rgba(79,209,197,.18);color:var(--teal2);display:grid;place-items:center}
+.mini small{color:#aebfd1;font-size:12px}.mini strong{display:block;font-size:16px}
+.pill{margin-left:auto;background:rgba(79,209,197,.15);color:var(--teal2);border-radius:20px;padding:6px 12px;font-size:11px;display:flex;gap:6px;align-items:center}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+.bars{display:flex;align-items:flex-end;gap:13px;height:90px;margin:20px 0 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.bars i{width:28px;border-radius:5px 5px 0 0;background:linear-gradient(var(--teal2),#2a8f94)}
+.mini .foot{display:flex;justify-content:space-between;font-size:11px;color:#aebfd1}
+.mini .foot span{display:flex;gap:6px;align-items:center}.mini .foot span:first-child{color:var(--teal2)}
+.lgpd{display:flex;gap:10px;align-items:center;font-size:12px;color:#9fb3c8}
+.pane{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;position:relative}
+.formwrap{width:min(440px,100%)}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pane h2{font-size:36px;margin:8px 0 6px;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:0 0 28px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:5px;margin-bottom:24px}
+.seg button{border:0;background:transparent;color:var(--mute);height:46px;border-radius:10px;display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(22,50,79,.12)}
+label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:0 0 8px}
+label a{color:var(--teal);text-decoration:none}
+.f{margin-bottom:20px}
+.in{display:flex;align-items:center;gap:12px;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);color:var(--mute)}
+.in:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,168,154,.2)}
+.in input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:15px;min-width:0}
+.in input::placeholder{color:var(--mute);opacity:.7}
+.in button{border:0;background:none;color:var(--mute);cursor:pointer;display:grid;padding:0}
+.hint{font-size:11px;color:var(--mute);margin:-12px 0 16px}
+.chk{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mute);margin:0 0 20px}
+.chk input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+.chk a,.alt a{color:var(--teal);font-weight:700;text-decoration:none}
+.cta{width:100%;height:50px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(22,50,79,.25)}
+.cta:hover{background:#1d4166}
+:root[data-theme="dark"] .cta,:root:not([data-theme="light"]) .cta{--x:0}
+.alt{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+.copy{position:absolute;bottom:22px;font-size:11px;color:var(--mute)}
+.err{color:#d64545;font-size:12px;margin:-8px 0 14px;display:none}
+/* painel */
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;background:#fff}
+.sb{background:#16324f;color:#cfdbe8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.sb .brand{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.1)}.sb .brand b{color:#fff;font-size:21px}
+.sb nav{padding:6px 12px;flex:1}
+.sb h6{margin:20px 10px 8px;font-size:10px;letter-spacing:.14em;color:#7f97b0;text-transform:uppercase;font-weight:600}
+.sb a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:inherit;text-decoration:none;font-size:14px;margin-bottom:2px;position:relative}
+.sb a:hover{background:rgba(255,255,255,.06)}.sb a.on{background:linear-gradient(90deg,#1c5d6b,#17495e);color:#fff}
+.sb a.on::before{content:"";position:absolute;left:-12px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--teal2)}
+.sb a em{margin-left:auto;background:var(--teal);color:#fff;font-style:normal;font-size:11px;border-radius:10px;padding:1px 7px}
+.help{margin:12px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;display:flex;gap:10px;align-items:center;font-size:13px;color:#fff;background:rgba(255,255,255,.04)}
+.help small,.me small{display:block;color:#8ea5bd;font-size:11px}.help svg:last-child{margin-left:auto}
+.me{display:flex;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#fff}
+.av{width:36px;height:36px;border-radius:9px;background:#2c6f7e;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.mn{min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 36px;background:var(--card);border-bottom:1px solid var(--line)}
+.srch{flex:1;max-width:360px;display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:0 14px;height:40px;color:var(--mute);font-size:13px}
+.srch kbd{margin-left:auto;font:11px 'DM Sans';border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--card)}
+.fsel{padding:0 6px 0 14px;cursor:pointer}.fsel select{border:0;outline:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;max-width:150px}
+.srch input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px;min-width:0}
+.top .sp{flex:1}
+.chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;height:40px;padding:0 12px;font-size:13px;font-weight:600;background:var(--card)}
+.chip .logo{width:24px;height:24px;border-radius:7px;box-shadow:none}.chip .logo svg{width:14px;height:14px}
+.bell{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:var(--card);position:relative}
+.bell::after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#e5533d}
+.exit{display:flex;gap:6px;align-items:center;color:var(--mute);text-decoration:none;font-size:13px}
+.pg{padding:28px 36px 48px}.crumb{font-size:12px;color:var(--mute);margin-bottom:8px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph h2{font-size:32px;margin:0}.ph h2 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f2a43a;margin-left:8px}
+.ph p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.dk{background:var(--navy);border-color:var(--navy);color:#fff}.btn.sm{height:38px;padding:0 14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.stat small{color:var(--mute);font-size:13px}.stat em{font-style:normal;background:#dff6f2;color:#13796d;font-size:10px;font-weight:700;border-radius:8px;padding:2px 6px;margin-left:6px}
+.stat .ico{grid-row:1/3;grid-column:2}.stat strong{font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.1;margin-top:6px}
+.stat span{grid-column:1/3;font-size:12px;color:var(--mute)}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.i1{background:#e0ecfb;color:#2a5f9e}.i2{background:#fff1d6;color:#c58a1d}.i3{background:#dff6f2;color:#13796d}.i4{background:#efe4fa;color:#7a45a8}
+.cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.box h3{margin:0;font-size:18px}.bh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}.bh p{margin:3px 0 0;font-size:12px;color:var(--mute)}
+.lk{display:inline-flex;gap:6px;align-items:center;color:var(--teal);font-weight:700;font-size:12px;text-decoration:none}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th{text-align:left;color:var(--mute);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;background:var(--soft)}
+td{padding:12px 14px;border-top:1px solid var(--line)}
+.pet{display:flex;gap:10px;align-items:center}.pa{width:30px;height:30px;border-radius:8px;background:#dff0ee;color:#13796d;display:grid;place-items:center;font-weight:700;font-size:12px}
+.pet b{display:block;font-size:13px}.pet small{color:var(--mute);font-size:11px}
+.st{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.s1{background:#dff6f2;color:#13796d}.s2{background:#fff1d6;color:#96660a}.s3{background:#e0ecfb;color:#2a5f9e}.s4{background:#efe4fa;color:#7a45a8}
+.dots{color:var(--mute);letter-spacing:2px}
+.act{list-style:none;margin:0;padding:0}.act li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}.act li:first-child{border:0}
+.act .ico{width:34px;height:34px}.act small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.fl .srch{max-width:none;min-width:200px;background:var(--card);border:1px solid var(--line)}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:14px 2px 10px}
+.pgn{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--mute)}
+.pgn div{display:flex;gap:6px}.pgn span{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;background:var(--card)}.pgn span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px;font-size:14px;color:var(--mute)}
+.tabs span{padding:10px 0;display:flex;gap:8px;align-items:center}.tabs span.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--teal)}
+.tabs i{font-style:normal;background:var(--soft);border-radius:10px;padding:0 7px;font-size:11px}.tabs .on i{background:var(--teal);color:#fff}
+.alert{display:flex;gap:14px;align-items:center;background:#fff6e2;border:1px solid #f3dca8;border-radius:14px;padding:14px 18px;margin-bottom:20px;color:#7a5410;font-size:13px}
+.alert b{display:block;font-size:14px}.alert .lk{margin-left:auto;color:#96660a}
+.q{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}.q .pet{flex:1}.q .tm{display:flex;gap:6px;color:var(--mute);font-size:12px;align-items:center}
+.pri{font-size:11px;font-weight:700;border-radius:8px;padding:4px 10px;background:#ffe6dc;color:#c4532b}.pri.n{background:var(--soft);color:var(--mute)}
+.chart{display:flex;align-items:flex-end;justify-content:space-around;height:110px;border-bottom:1px solid var(--line);margin:14px 0 6px}
+.chart div{display:flex;gap:4px;align-items:flex-end}.chart i{width:9px;border-radius:3px 3px 0 0;background:var(--navy)}.chart i+i{background:var(--teal2)}
+.days{display:flex;justify-content:space-around;font-size:10px;color:var(--mute)}
+.stp{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:20px;font-size:12px;color:var(--mute)}
+.stp b{display:flex;gap:8px;align-items:center;font-weight:600;white-space:nowrap}.stp b span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px}
+.stp b.on{color:var(--ink)}.stp b.on span{background:var(--teal);border-color:var(--teal);color:#fff}
+.stp hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}.stp hr.on{border-color:var(--teal)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.fg .w{grid-column:1/3}.fg label{display:block}
+.fg input,.fg select,.box textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);color:var(--ink);font-size:14px}
+.fg input:focus,.fg select:focus,.box textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,168,154,.2)}
+.row{display:flex;gap:10px}.row>*:first-child{flex:1}
+.ft{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin:24px -20px -20px;padding:16px 20px}
+.sum .r{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:11px;color:var(--mute)}.sum .r b{color:var(--ink)}
+.note{display:flex;gap:10px;background:#e6f6f3;color:#13796d;border-radius:10px;padding:12px;font-size:11px;margin-top:14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.lay .s2{display:grid;gap:16px}
+.lt input{width:130px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:600}
+.ref{background:var(--soft);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--mute)}
+.box textarea{height:80px;padding:12px;font-family:inherit;resize:vertical;margin-top:10px}
+.ck{margin:0;padding:0}.ck li{list-style:none;display:flex;gap:8px;font-size:12px;color:#13796d;padding:5px 0}
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.dv{display:flex;flex-direction:column;gap:2px;font-size:13px}.dv small{color:var(--mute);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.paper{background:#fff;color:#16324f;border-radius:6px;padding:36px 40px;box-shadow:0 6px 24px rgba(22,50,79,.12);font-size:12px}
+.paper h4{margin:20px 0 8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b7c93}
+.paper table{min-width:0;font-size:11px}.paper th{background:#16324f;color:#fff;padding:7px 10px}.paper td{padding:7px 10px;border-color:#e3eaf1}
+.pid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f0f4f8;border-left:3px solid var(--teal);padding:14px;border-radius:4px}.pid small{display:block;color:#6b7c93;font-size:10px}
+.pph{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #16324f;padding-bottom:14px}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #d9e2ec;margin-top:28px;padding-top:16px}.sig i{font:italic 24px 'Space Grotesk',serif}
+@media (max-width:1000px){.shell{grid-template-columns:1fr}.sb{position:static;height:auto}.sb nav{display:flex;flex-wrap:wrap}.sb h6,.help,.me{display:none}.cols,.lay,.doc{grid-template-columns:1fr}.pg{padding:20px 16px}.top{padding:12px 16px}.chip,.exit{display:none}.fg{grid-template-columns:1fr}.fg .w{grid-column:auto}}
+@media (max-width:900px){.auth{grid-template-columns:1fr}.hero{display:none}.pane{min-height:100vh}}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:f .3s ease}@keyframes f{from{opacity:0}}}
+
+/* VetLaudos visual refresh */
+.shell{background:#f3f7fa}.sb{background:linear-gradient(170deg,#102b46,#183c55)}.sb a{transition:background .15s}.sb a.on{background:#17646c}.top{box-shadow:0 2px 12px #16324f08}.pg{max-width:1600px;margin:auto}.box,.stat{background:#fff;border:1px solid #dce6ed;border-radius:16px;box-shadow:0 5px 20px #16324f08}.box h3{letter-spacing:-.025em}.btn{transition:background .15s,box-shadow .15s}.btn:hover{box-shadow:0 3px 10px #16324f20}.btn.dk{background:#126e70;border-color:#126e70}.btn:disabled{opacity:.55;cursor:wait}.tw{overflow:auto}table{border-collapse:separate;border-spacing:0;width:100%}th{background:#edf4f7;color:#526b80;text-align:left}td,th{padding:13px 14px}tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:#edf8f7}.result-row{padding:12px;border:1px solid #e0e9ee;border-radius:12px;background:#f9fbfc}.result-row input,.result-row textarea,.fg input,.fg select{border:1px solid #cbdbe4;border-radius:8px;padding:10px;color:#16324f;background:white;min-width:0}.result-row input:focus,.result-row textarea:focus{outline:2px solid #1fa89a66;border-color:#168d89}.status-pill{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#eaf1f6;color:#35566f}.status-pill[data-status="RELEASED"]{background:#dff6ee;color:#146b50}.status-pill[data-status="REQUESTED"]{background:#fff0d7;color:#85570b}.status-pill[data-status="IN_PROGRESS"]{background:#e0ecff;color:#24569a}.status-pill[data-status="IN_REVIEW"]{background:#eee7fa;color:#68449b}@media(max-width:760px){.shell{grid-template-columns:1fr}.sb{position:relative;height:auto}.sb nav{display:flex;flex-wrap:wrap}.sb nav h6{width:100%}.sb .help,.sb .me{display:none}.pg{padding:18px 12px}.top{padding:10px;flex-wrap:wrap}.result-row{grid-template-columns:1fr!important}.ph h2{font-size:25px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="paw" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M12 12c-3 0-5 2.5-5 4.5 0 1.6 1.4 2.5 3 2 1.3-.4 1.7-.5 2-.5s.7.1 2 .5c1.6.5 3-.4 3-2 0-2-2-4.500-5-4.500z"/></g></symbol>
+<symbol id="steth" viewBox="0 0 24 24"><path d="M5 3v6a4 4 0 008 0V3M9 13v2a5 5 0 0010 0v-1"/><circle cx="19" cy="12" r="2"/></symbol>
+<symbol id="micro" viewBox="0 0 24 24"><path d="M8 3l4 2-3 7-4-2zM9 12c3 1 5 3 4 6M5 21h14M7 18h8"/></symbol>
+<symbol id="at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-4 8"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5"/></symbol><symbol id="pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10a2 2 0 002 3h10a2 2 0 002-3l-5-10V3"/></symbol><symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 115 2c-1 1-2 1-2 3M12 17h.01"/></symbol><symbol id="filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol><symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol></defs></svg>
+
+<!-- LOGIN -->
+<section class="view" id="login"><div class="auth">
+  <aside class="hero" data-hero></aside>
+  <main class="pane"><div class="formwrap">
+    <div class="eyebrow">Bem-vindo de volta</div>
+    <h2>Acesse sua conta</h2><p class="sub">Informe seus dados para continuar.</p>
+    <div class="seg" data-seg><button type="button" class="on" data-role="clinica"><svg class="i"><use href="#steth"/></svg>Clínica</button><button type="button" data-role="patologista"><svg class="i"><use href="#micro"/></svg>Patologista</button></div>
+    <div class="f"><label for="le">E-mail</label><div class="in"><svg class="i"><use href="#at"/></svg><input id="le" type="email" placeholder="seuemail@clinica.com.br" autocomplete="email"></div></div>
+    <div class="f"><label for="ls">Senha <a href="#">Esqueci minha senha</a></label><div class="in"><svg class="i"><use href="#shield"/></svg><input id="ls" type="password" placeholder="Digite sua senha"><button type="button" data-eye aria-label="Mostrar senha"><svg class="i"><use href="#eye"/></svg></button></div></div>
+    <div class="err" id="lerr">Preencha e-mail e senha para entrar.</div>
+    <button class="cta" id="entrar">Entrar na plataforma <svg class="i"><use href="#arrow"/></svg></button>
+    <div class="alt">Ainda não possui uma conta? <a href="#cadastro">Cadastre-se</a></div>
+  </div><div class="copy">© 2026 VetLaudos • Suporte e privacidade</div></main>
+</div></section>
+
+<!-- CADASTRO -->
+<section class="view" id="cadastro"><div class="auth">
+  <aside class="hero" data-hero></aside>
+  <main class="pane"><div class="formwrap">
+    <div class="eyebrow">Comece agora</div>
+    <h2>Crie sua conta</h2><p class="sub">Preencha seus dados para acessar o VetLaudos.</p>
+    <div class="seg" data-seg><button type="button" class="on" data-role="clinica"><svg class="i"><use href="#steth"/></svg>Clínica</button><button type="button" data-role="patologista"><svg class="i"><use href="#micro"/></svg>Patologista</button></div>
+    <div class="f"><label for="cn">Nome completo</label><div class="in"><svg class="i"><use href="#user"/></svg><input id="cn" placeholder="Seu nome completo" autocomplete="name"></div></div>
+    <div class="f"><label for="ce">E-mail</label><div class="in"><svg class="i"><use href="#at"/></svg><input id="ce" type="email" placeholder="seuemail@clinica.com.br"></div></div>
+    <div class="f"><label for="cd" id="cdl">CNPJ da clínica</label><div class="in"><svg class="i"><use href="#doc"/></svg><input id="cd" placeholder="00.000.000/0001-00"></div></div>
+    <div class="f"><label for="cs">Senha</label><div class="in"><svg class="i"><use href="#shield"/></svg><input id="cs" type="password" placeholder="Digite sua senha"><button type="button" data-eye aria-label="Mostrar senha"><svg class="i"><use href="#eye"/></svg></button></div></div>
+    <div class="hint">Use 8 ou mais caracteres, incluindo número e símbolo.</div>
+    <label class="chk" style="justify-content:flex-start"><input type="checkbox" id="ct" checked><span>Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</span></label>
+    <div class="err" id="cerr"></div>
+    <button class="cta" id="criar">Criar minha conta <svg class="i"><use href="#arrow"/></svg></button>
+    <div class="alt">Já possui uma conta? <a href="#login">Entrar</a></div>
+  </div><div class="copy">© 2026 VetLaudos • Suporte e privacidade</div></main>
+</div></section>
+
+<section class="view" id="app"></section>
+
+<script>
+var HERO='<div class="brand"><div class="logo"><svg><use href="#paw"/></svg></div><div><b>Vet<span>Laudos</span></b><small>Laboratório veterinário</small></div></div>'+
+'<div><div class="tag"><svg class="i"><use href="#spark"/></svg>Tecnologia a serviço da vida</div><h1>Laudos mais ágeis. Cuidado mais preciso.</h1><p>Conecte clínicas e especialistas em uma jornada laboratorial simples, segura e confiável.</p>'+
+'<div class="mini"><div class="top"><div class="ic"><svg class="i"><use href="#micro"/></svg></div><div><small>Análises de hoje</small><strong>24 exames</strong></div><div class="pill">Em andamento</div></div><div class="bars">'+
+[30,38,28,52,44,66,48,76,56].map(function(h){return '<i style="height:'+h+'px"></i>'}).join('')+
+'</div><div class="foot"><span><svg class="i"><use href="#check"/></svg>18 liberados</span><span><svg class="i"><use href="#clock"/></svg>Tempo médio: 3h12</span></div></div></div>'+
+'<div class="lgpd"><svg class="i"><use href="#shield"/></svg>Dados protegidos e conformes com a LGPD</div>';
+document.querySelectorAll('[data-hero]').forEach(function(e){e.innerHTML=HERO});
+var role='clinica';
+function setRole(r){
+  role=r;
+  document.querySelectorAll('[data-seg] button').forEach(function(b){b.classList.toggle('on',b.dataset.role===r)});
+  var p=r==='patologista';
+  document.getElementById('cdl').textContent=p?'CRMV':'CNPJ da clínica';
+  document.getElementById('cd').placeholder=p?'Ex.: CRMV-GO 00000':'00.000.000/0001-00';
+  document.getElementById('le').placeholder=p?'seuemail@email.com.br':'seuemail@clinica.com.br';
+}
+document.querySelectorAll('[data-seg] button').forEach(function(b){b.onclick=function(){setRole(b.dataset.role)}});
+document.querySelectorAll('[data-eye]').forEach(function(b){b.onclick=function(){var i=b.parentNode.querySelector('input');i.type=i.type==='password'?'text':'password'}});
+var cur='c';
+var EXTRA=[];try{EXTRA=JSON.parse(localStorage.getItem('vl_racas')||'[]')}catch(e){}
+function extra(){return EXTRA.length?'<optgroup class="ex" label="Adicionadas pela clínica">'+EXTRA.map(function(r){return '<option>'+r+'</option>'}).join('')+'</optgroup>':''}
+function toggleBreed(){var b=document.getElementById('nb');b.style.display=b.style.display==='flex'?'none':'flex';if(b.style.display==='flex')document.getElementById('nbi').focus()}
+function saveBreed(){var i=document.getElementById('nbi'),v=i.value.trim().replace(/[<>&"]/g,'');if(!v)return;var s=document.getElementById('raca'),k,dup=false;for(k=0;k<s.options.length;k++)if(s.options[k].text.toLowerCase()===v.toLowerCase())dup=true;if(!dup){EXTRA.push(v);try{localStorage.setItem('vl_racas',JSON.stringify(EXTRA))}catch(e){}var g=s.querySelector('optgroup.ex');if(!g){g=document.createElement('optgroup');g.label='Adicionadas pela clínica';g.className='ex';s.insertBefore(g,s.firstChild)}var o=document.createElement('option');o.textContent=v;g.appendChild(o)}for(k=0;k<s.options.length;k++)if(s.options[k].text.toLowerCase()===v.toLowerCase())s.selectedIndex=k;i.value='';document.getElementById('nb').style.display='none'}
+function ic(n){return '<svg class="i"><use href="#'+n+'"/></svg>'}
+var ST={p:['Pendente','s2'],e:['Em processamento','s3'],a:['Aguardando revisão','s4'],l:['Liberado','s1']};
+var ROWS=[['#VL-2024-0891','Luna','Canino','Hemograma completo','Hoje, 09:30','p'],['#VL-2024-0890','Thor','Felino','Perfil renal','Hoje, 08:45','e'],['#VL-2024-0889','Mel','Canino','Bioquímico completo','Ontem, 16:20','a'],['#VL-2024-0888','Nino','Felino','Urinálise','Ontem, 14:10','l'],['#VL-2024-0887','Amora','Canino','Hemograma completo','22 nov, 11:35','l']];
+function pet(n,s){return '<div class="pet"><span class="pa">'+n[0]+'</span><div><b>'+n+'</b><small>'+s+'</small></div></div>'}
+function bdg(k){return '<span class="st '+ST[k][1]+'">'+ST[k][0]+'</span>'}
+var Q='',FOC=0,F={};
+var RS={Luna:'Dra. Isadora Ribeiro',Thor:'Dra. Isadora Ribeiro',Mel:'Dr. Washington Pacheco',Nino:'Dra. Isadora Ribeiro',Amora:'Dr. Washington Pacheco'};
+var FO={'Status':['status',['Pendente','Em processamento','Aguardando revisão','Liberado']],'Período':['per',['Hoje','Ontem','Anteriores']],'Tipo de exame':['tipo',['Hemograma completo','Perfil renal','Bioquímico completo','Urinálise']],'Responsável':['resp',['Dra. Isadora Ribeiro','Dr. Washington Pacheco']]};
+function flt(){var q=Q.toLowerCase();return ROWS.filter(function(r){return (r.slice(0,5).join(' ')+' '+ST[r[5]][0]).toLowerCase().indexOf(q)>-1&&(!F.status||ST[r[5]][0]===F.status)&&(!F.per||(F.per==='Anteriores'?!/^(Hoje|Ontem)/.test(r[4]):r[4].indexOf(F.per)===0))&&(!F.tipo||r[3]===F.tipo)&&(!F.resp||RS[r[1]]===F.resp)})}
+function cnt(){return (Q||F.status||F.per||F.tipo||F.resp)?flt().length:48}
+function pt(){var n=cnt();return n?'Mostrando 1–'+Math.min(5,n)+' de '+n+' resultados':'Nenhum resultado'}
+function refresh(){document.getElementById('tb').outerHTML=tbl(cur);var c=document.getElementById('cnt'),p=document.getElementById('pt');if(c)c.textContent=cnt();if(p)p.textContent=pt()}
+function setF(k,v){F[k]=v;refresh()}
+function clearF(){F={};Q='';show()}
+function tbl(p){var all=ROWS;ROWS=flt();var h=ROWS.length?tbl0(p):'<div class="tw" style="padding:32px;text-align:center;color:var(--mute)">Nenhum resultado'+(Q?' para “'+Q+'”':'')+'.</div>';ROWS=all;return '<div id="tb">'+h+'</div>'}
+function doSearch(v){Q=v.replace(/[<>&"]/g,'');var h=location.hash.slice(1);if(h==='c-sol'||h==='p-fila'){var s=document.getElementById('gs'),l=document.getElementById('ls2');if(s&&s.value!==Q)s.value=Q;if(l&&l.value!==Q)l.value=Q;refresh()}else if(Q){FOC=1;location.hash=cur==='c'?'c-sol':'p-fila'}}
+function tbl0(p){return '<div class="tw"><table><thead><tr><th>Protocolo<th>Paciente<th>Exame<th>Solicitado em<th>Status<th></tr></thead><tbody>'+ROWS.map(function(r){var d=r[5]==='l';return '<tr><td><b>'+r[0]+'</b><td>'+pet(r[1],r[2])+'<td>'+r[3]+'<td>'+r[4]+'<td>'+bdg(r[5])+'<td>'+(d?'<a class="lk" href="#laudo">'+ic('eye')+'Ver laudo</a>':p==='p'?'<a class="lk" href="#p-laudar">'+ic('doc')+'Analisar</a>':'<span class="dots">•••</span>')}).join('')+'</tbody></table></div>'}
+function pgn(){return '<div class="pgn"><em id="pt" style="font-style:normal">'+pt()+'</em><div><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>›</span></div></div>'}
+function stat(t,v,s,i,c,b){return '<div class="stat"><small>'+t+(b?'<em>'+b+'</em>':'')+'</small><div class="ico '+c+'">'+ic(i)+'</div><strong>'+v+'</strong><span>'+s+'</span></div>'}
+function stp(a,n){return '<div class="stp">'+a.map(function(t,i){return (i?'<hr class="'+(i<=n?'on':'')+'">':'')+'<b class="'+(i<=n?'on':'')+'"><span>'+(i<n?'✓':i+1)+'</span>'+t+'</b>'}).join('')+'</div>'}
+function ph(t,s,dot){return '<div class="ph"><div><h2>'+t+(dot?'<i></i>':'')+'</h2><p>'+s+'</p></div><a class="btn dk" href="#c-novo">'+ic('plus')+'Nova solicitação</a></div>'}
+function fil(x){return '<div class="fl"><label class="srch">'+ic('search')+'<input id="ls2" value="'+Q+'" placeholder="Buscar por paciente, protocolo ou exame..." oninput="doSearch(this.value)" autocomplete="off"></label>'+x.map(function(f){var d=FO[f[1]],k=d[0];return '<label class="btn sm fsel">'+ic(f[0])+'<select onchange="setF(\''+k+'\',this.value)"><option value="">'+f[1]+'</option>'+d[1].map(function(o){return '<option'+(F[k]===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>'}).join('')+'<a class="lk" href="#" onclick="clearF();return false" style="font-size:14px">Limpar filtros</a></div><div class="meta"><span><b id="cnt">'+cnt()+'</b> solicitações encontradas</span><span>Mais recentes ⌄</span></div>'}
+function shell(act,crumb,body){
+ var c=cur==='c',nav=c?[['c-home','home','Visão geral'],['c-sol','list','Solicitações'],['c-novo','plus','Novo exame'],['laudo','doc','Laudos']]:[['p-home','home','Visão geral'],['p-fila','list','Exames recebidos'],['p-meus','list','Meus exames'],['p-laudar','doc','Emitir laudos'],['p-liberados','doc','Laudos liberados'],['p-perfil','home','Meu perfil']];
+ return '<div class="shell"><aside class="sb"><div class="brand"><div class="logo"><svg><use href="#paw"/></svg></div><div><b>Vet<span>Laudos</span></b><small>Laboratório veterinário</small></div></div><nav><h6>Menu principal</h6>'+
+ nav.map(function(n){return '<a href="#'+n[0]+'" class="'+(n[0]===act?'on':'')+'">'+ic(n[1])+n[2]+(n[3]?'<em>'+n[3]+'</em>':'')+'</a>'}).join('')+'</nav>'+
+ '<div class="help">'+ic('help')+'<div><b>Precisa de ajuda?</b><small>Acesse nossa central</small></div>'+ic('arrow')+'</div>'+
+ '<div class="me"><div class="av">'+(c?'MC':'IR')+'</div><div>'+(c?'Mariana Costa<small>Clínica PetCare':'Isadora Ribeiro<small>Patologista • CRMV 18482')+'</small></div></div></aside>'+
+ '<div class="mn"><div class="top"><label class="srch">'+ic('search')+'<input id="gs" value="'+Q+'" placeholder="Buscar paciente, exame ou protocolo..." oninput="doSearch(this.value)" autocomplete="off"><kbd>⌘ K</kbd></label><div class="sp"></div><div class="chip"><div class="logo"><svg><use href="#paw"/></svg></div>'+(c?'Clínica PetCare':'Vet Diagnóstico')+ic('chev')+'</div><div class="bell">'+ic('bell')+'</div><a class="exit" href="#login">'+ic('out')+'Sair</a></div>'+
+ '<div class="pg"><div class="crumb">'+crumb+'</div>'+body+'</div></div></div>'}
+var P={};
+P['c-home']=function(){cur='c';var act=[['check','i3','Laudo de Luna foi liberado','Hemograma completo • há 12 min'],['flask','i1','Exame de Thor em análise','Perfil renal • há 38 min'],['doc','i2','Nova solicitação cadastrada','Mel • Bioquímico • há 1h'],['check','i3','Laudo de Amora foi liberado','Urinálise • há 2h']];
+ return shell('c-home','Visão geral / Clínica PetCare',ph('Olá, Mariana','Acompanhe os exames e resultados da sua clínica.',1)+'<div class="stats">'+stat('Solicitações no mês',48,'12 aguardando análise','doc','i1','+8,2%')+stat('Em andamento',12,'4 atualizados hoje','clock','i2')+stat('Laudos liberados',36,'75% das solicitações','doc','i3','+12%')+stat('Tempo médio','4h 18min','32min mais rápido','pulse','i4')+'</div><div class="cols"><div class="box"><div class="bh"><div><h3>Exames solicitados</h3><p>Acompanhe as últimas solicitações da clínica</p></div><a class="lk" href="#c-sol">Ver todos</a></div>'+tbl('c')+'</div><div class="box"><div class="bh"><div><h3>Atividade recente</h3><p>Atualizações em tempo real</p></div><a class="lk" href="#c-sol">Ver todas</a></div><ul class="act">'+act.map(function(a){return '<li><div class="ico '+a[1]+'">'+ic(a[0])+'</div><div><b>'+a[2]+'</b><small>'+a[3]+'</small></div></li>'}).join('')+'</ul></div></div>')};
+P['c-sol']=function(){cur='c';return shell('c-sol','Início / Solicitações de exames',ph('Solicitações de exames','Acompanhe todos os exames solicitados pela sua clínica.')+fil([['filter','Status'],['cal','Período'],['flask','Tipo de exame']])+tbl('c')+pgn())};
+P['c-novo']=function(){
+ var f=function(l,v,c){return '<div class="'+(c||'')+'"><label>'+l+'</label><input value="'+v+'"></div>'},s=function(l,o){return '<div><label>'+l+'</label><select>'+o.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></div>'};
+ return shell('c-novo','Início / Nova solicitação','<div class="ph"><div><h2>Nova solicitação</h2><p>Preencha os dados do animal, da solicitação e selecione os exames.</p></div></div>'+stp(['Animal e tutor','Solicitação','Exames','Revisão'],0)+
+ '<div class="lay"><div class="box"><div class="bh" style="justify-content:flex-start;gap:12px"><div class="ico i3">'+ic('doc')+'</div><div><h3 style="font-size:16px">Animal e tutor</h3><p>Informe os dados de identificação do paciente.</p></div></div><div class="fg">'+f('Nome do animal','Luna')+f('Código do animal','PET-00873')+s('Espécie',['Canino','Felino'])+'<div><label>Raça</label><div class="row"><select id="raca">'+extra()+'<optgroup label="Caninos"><option>Golden Retriever</option><option>SRD (sem raça definida)</option><option>Labrador Retriever</option><option>Pastor Alemão</option><option>Poodle</option><option>Shih Tzu</option><option>Yorkshire Terrier</option><option>Bulldog Francês</option><option>Bulldog Inglês</option><option>Pinscher</option><option>Spitz Alemão (Lulu da Pomerânia)</option><option>Rottweiler</option><option>Border Collie</option><option>Beagle</option><option>Dachshund (Salsicha)</option><option>Husky Siberiano</option><option>Pitbull</option><option>Maltês</option><option>Lhasa Apso</option><option>Cocker Spaniel</option><option>Boxer</option><option>Chihuahua</option></optgroup><optgroup label="Felinos"><option>SRD (sem raça definida)</option><option>Siamês</option><option>Persa</option><option>Maine Coon</option><option>Ragdoll</option><option>Bengal</option><option>Angorá</option><option>Sphynx</option><option>British Shorthair</option><option>Himalaio</option></optgroup></select><span class="btn sm" onclick="toggleBreed()">'+ic('plus')+'Incluir raça</span></div><div class="row" id="nb" style="display:none;margin-top:8px"><input id="nbi" placeholder="Nome da nova raça" onkeydown="if(event.keyCode==13)saveBreed()"><span class="btn sm dk" onclick="saveBreed()">Salvar raça</span></div></div><div><label>Idade</label><div class="row"><input value="6"><select style="width:110px"><option>anos</option><option>meses</option></select></div></div>'+s('Sexo',['Fêmea','Macho'])+f('Nome do tutor','Ana Paula Mendes','w')+'</div><div class="ft"><a class="btn" href="#'+(cur==='c'?'c-home':'p-home')+'">'+ic('back')+'Cancelar</a><a class="btn dk" href="#c-sol">Continuar'+ic('arrow')+'</a></div></div>'+
+ '<div class="box sum"><h3 style="font-size:15px;margin-bottom:14px">Resumo da solicitação</h3><div class="pet" style="background:var(--soft);padding:10px;border-radius:10px;margin-bottom:8px"><span class="pa">L</span><div><b>Luna</b><small>Canino • Golden Retriever</small></div></div><div class="r">Código do animal<b>PET-00873</b></div><div class="r">Origem<b>Interno</b></div><div class="r">Exames selecionados<b>1</b></div><div class="r" style="color:#13796d">'+ic('check')+'Hemograma completo</div><div class="note">'+ic('shield')+'Ao enviar, a solicitação aparecerá imediatamente para a clínica e o patologista.</div></div></div>')};
+P['p-home']=function(){cur='p';var q=[['Prioritário','Luna','Canino • Hemograma completo','1h 30min'],['Prioritário','Thor','Felino • Perfil renal','2h 10min'],['Normal','Mel','Canino • Bioquímico completo','Hoje'],['Normal','Nino','Felino • Urinálise','Hoje']],v=[[40,26],[62,40],[50,34],[84,58],[72,50],[34,22],[24,16]];
+ return shell('p-home','Visão geral / Área do patologista',ph('Olá, Dra. Isadora','Sua fila está organizada. Vamos começar as análises?',1)+'<div class="alert"><div class="ico i2">'+ic('clock')+'</div><div><b>3 exames precisam da sua atenção</b>Há solicitações próximas do prazo de entrega.</div><a class="lk" href="#p-fila">Ver prioridades'+ic('arrow')+'</a></div><div class="stats">'+stat('Na minha fila',18,'3 com prioridade','doc','i1')+stat('Em análise',6,'2 iniciados hoje','flask','i2')+stat('Para revisar',4,'Aguardando conclusão','doc','i4')+stat('Liberados hoje',9,'+18% que ontem','doc','i3','+18%')+'</div><div class="cols"><div class="box"><div class="bh"><div><h3>Próximos da fila</h3><p>Ordenados por prioridade e prazo</p></div><a class="lk" href="#p-fila">Ver fila completa</a></div>'+q.map(function(r){return '<div class="q"><span class="pri '+(r[0]==='Normal'?'n':'')+'">'+r[0]+'</span>'+pet(r[1],r[2])+'<span class="tm">'+ic('clock')+r[3]+'</span><a class="lk" href="#p-laudar">Analisar'+ic('arrow')+'</a></div>'}).join('')+'</div><div class="box"><div class="bh"><div><h3>Volume de exames</h3><p>Solicitados e liberados nos últimos 7 dias</p></div></div><strong style="font-family:Space Grotesk;font-size:32px">58</strong><div class="chart">'+v.map(function(x){return '<div><i style="height:'+x[0]+'px"></i><i style="height:'+x[1]+'px"></i></div>'}).join('')+'</div><div class="days">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div></div></div>')};
+P['p-fila']=function(){cur='p';return shell('p-fila','Início / Fila de exames',ph('Fila de exames','Gerencie prioridades, resultados e liberação de laudos.')+'<div class="tabs"><span class="on">Minha fila <i>18</i></span><span>Não atribuídos <i>7</i></span><span>Em revisão <i>4</i></span><span>Liberados</span></div>'+fil([['filter','Status'],['cal','Período'],['user','Responsável']])+tbl('p')+pgn())};
+P['p-laudar']=function(){cur='p';
+ var rw=function(a){return a.map(function(r){return '<tr><td><b>'+r[0]+'</b><td><input value="'+r[1]+'"><td><span class="ref">'+r[2]+'</span><td>'+r[3]}).join('')},th='<thead><tr><th>Parâmetro<th>Valor obtido<th>Valores de referência<th>Unidade</tr></thead>';
+ var ver=[['Hemácias','7,42','5,5 – 8,5','milhões/µL'],['Hemoglobina','13,8','12 – 18','g/dL'],['Hematócrito','41,2','37 – 55','%'],['V.C.M','68,8','60 – 77','fL'],['H.C.M','22,9','19,5 – 24,5','pg'],['C.H.C.M','33,5','32 – 36','g/dL'],['Proteínas totais','7,8','6,0 – 8,0','g/dL'],['Plaquetas','231.000','200.000 – 500.000','/µL']],bra=[['Leucócitos','7.600','6.000 – 17.000','/µL'],['Linfócitos','2.200','900 – 4.800','/µL'],['Monócitos','200','0 – 1.350','/µL'],['Eosinófilos','800','0 – 1.500','/µL']];
+ return shell('p-fila','Início / Laudar exame','<a class="lk" href="#p-fila" style="margin-bottom:10px;font-size:12px">'+ic('back')+'Voltar para a fila</a><div class="ph"><div><h2>Laudar exame</h2><p>Hemograma completo • Protocolo #VL-2024-0891</p></div><div style="display:flex;gap:10px"><a class="btn" href="#p-fila">'+ic('doc')+'Salvar rascunho</a><a class="btn dk" href="#laudo">'+ic('eye')+'Pré-visualizar</a></div></div>'+stp(['Solicitação','Preenchimento','Revisão','Assinatura e liberação'],1)+
+ '<div class="lay"><div style="display:grid;gap:16px"><div class="box"><div class="pet"><span class="pa" style="width:40px;height:40px;font-size:15px">L</span><div><b style="font-size:16px">Luna</b><small>Canino • Golden Retriever • 6 anos</small></div><span class="st s3" style="margin-left:auto">Em preenchimento</span></div></div><div class="box"><div class="bh"><div><h3>HEMOGRAMA — CANINO</h3><p>Preencha os resultados conforme o modelo e os valores de referência da clínica.</p></div><span class="btn sm">'+ic('dl')+'Importar resultados</span></div><h3 style="font-size:15px;margin:6px 0 10px">Série vermelha</h3><div class="tw"><table class="lt">'+th+'<tbody>'+rw(ver)+'</tbody></table></div><textarea>Normocitose. Normocromia.</textarea><h3 style="font-size:15px;margin:22px 0 10px">Série branca</h3><div class="tw"><table class="lt">'+th+'<tbody>'+rw(bra)+'</tbody></table></div><textarea>Leucograma sem alterações significativas.</textarea><h3 style="font-size:15px;margin:22px 0 0">Conclusão geral e observações</h3><textarea>Parâmetros hematológicos dentro dos valores de referência para a espécie.</textarea></div></div>'+
+ '<div class="s2"><div class="box"><h3 style="font-size:15px">Informações clínicas</h3><p style="font-size:12px;color:var(--mute)">Paciente apresenta queda de apetite há 3 dias. Sem uso de medicação no momento.</p></div><div class="box"><h3 style="font-size:15px;margin-bottom:10px">Responsáveis</h3><div class="pet"><span class="pa">I</span><div><b>Dra. Isadora Ribeiro</b><small>Patologista</small></div></div></div><div class="box"><h3 style="font-size:15px">Verificação do laudo</h3><ul class="ck"><li>'+ic('check')+'Identificação do paciente</li><li>'+ic('check')+'Série vermelha preenchida</li><li>'+ic('check')+'Série branca preenchida</li></ul></div></div></div>')};
+P['laudo']=function(){
+ var t=function(h,r){return '<table><thead><tr><th>'+h+'<th>Resultado<th>Referência<th>Unidade</tr></thead><tbody>'+r.map(function(x){return '<tr><td>'+x[0]+'<td><b>'+x[1]+'</b><td>'+x[2]+'<td>'+x[3]}).join('')+'</tbody></table>'},back='#'+(cur==='c'?'c-sol':'p-fila');
+ return shell('laudo','Início / Visualizar laudo','<div class="ph"><div><h2>Visualizar laudo</h2><p>Laudo #VL-2024-0888 • Liberado em 22/11/2026 às 16:42</p></div><div style="display:flex;gap:10px"><span class="btn" onclick="print()">'+ic('print')+'Imprimir</span><span class="btn dk" onclick="print()">'+ic('dl')+'Baixar PDF</span></div></div><div class="doc"><div><a class="lk" href="'+back+'" style="margin-bottom:12px">'+ic('back')+'Voltar aos laudos</a><div class="box dv"><h3 style="font-size:15px">Detalhes do documento</h3><small>Status</small><span class="st s1" style="align-self:flex-start">Liberado</span><small>Paciente</small><b>Nino</b><small>Exame</small><b>Hemograma completo</b><small>Solicitante</small><b>Dra. Mariana Costa</b><small>Responsável técnico</small><b>Dra. Isadora Ribeiro</b><small>Versão</small><b>1.0</b></div><div class="note">'+ic('shield')+'<div><b>Documento verificado</b><br>Assinado eletronicamente e íntegro.</div></div></div>'+
+ '<div class="paper"><div class="pph"><div class="pet"><span class="pa" style="background:#16324f;color:#fff;width:38px;height:38px">P</span><div><b style="font-size:15px">CLÍNICA PETCARE</b><small>Saúde e cuidado animal</small></div></div><div style="text-align:right"><b style="font-size:15px">LAUDO LABORATORIAL</b><br><span style="color:#1fa89a;font-weight:700">Hemograma completo</span><br><small>Laudo nº VL-2024-0888</small></div></div><h4>Identificação do paciente</h4><div class="pid"><div><small>Paciente</small><b>Nino</b></div><div><small>Espécie</small><b>Felino</b></div><div><small>Raça</small><b>SRD</b></div><div><small>Sexo</small><b>Macho</b></div><div><small>Idade</small><b>4 anos</b></div><div><small>Tutor</small><b>Beatriz Ramos</b></div><div><small>Coleta</small><b>22/11/2026</b></div><div><small>Material</small><b>Sangue total</b></div></div><h4>Hemograma — Série vermelha</h4>'+
+ t('Parâmetro',[['Hemácias','7,42','5,0 – 10,0','milhões/µL'],['Hemoglobina','12,8','8,0 – 15,0','g/dL'],['Hematócrito','41,2','24,0 – 45,0','%'],['V.C.M','55,5','39,0 – 55,0','fL'],['C.H.C.M','31,5','30,0 – 36,0','g/dL']])+'<h4>Série branca</h4>'+t('Parâmetro',[['Leucócitos totais','12.400','5.500 – 19.500','/µL'],['Neutrófilos','8.680','2.500 – 12.500','/µL'],['Linfócitos','2.728','1.500 – 7.000','/µL']])+'<h4>Conclusão</h4><div style="border:1px solid #d9e2ec;padding:12px;border-radius:4px">Parâmetros hematológicos dentro dos valores de referência para a espécie. Correlacionar os achados com a avaliação clínica do paciente.</div><div class="sig"><div><i>Isadora Ribeiro</i><br><b>Dra. Isadora Ribeiro Martins</b><br><small>Médica-veterinária • CRMV 18482</small></div><div style="text-align:right;color:#13796d;font-size:10px">Assinado eletronicamente em 22/11/2026 às 16:42</div></div></div></div>')};
+function show(){
+ var h=(location.hash||'#login').slice(1),pg=P[h];
+ if(!pg&&h!=='login'&&h!=='cadastro'){location.hash='login';return}
+ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===h||(!!pg&&v.id==='app'))});
+ if(pg)document.getElementById('app').innerHTML=pg();
+ if(FOC){FOC=0;var g=document.getElementById('gs');if(g){g.focus();g.setSelectionRange(g.value.length,g.value.length)}}
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show();
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){var g=document.getElementById('gs');if(g){e.preventDefault();g.focus()}}});
+function go(){Q='';F={};cur=role==='clinica'?'c':'p';location.hash=cur==='c'?'c-home':'p-home'}
+document.getElementById('entrar').onclick=function(){
+ var ok=document.getElementById('le').value.trim()&&document.getElementById('ls').value;
+ document.getElementById('lerr').style.display=ok?'none':'block';
+ if(ok)go()};
+document.getElementById('criar').onclick=function(){
+ var e=document.getElementById('cerr'),m='';
+ if(!document.getElementById('cn').value.trim()||!document.getElementById('ce').value.trim()||!document.getElementById('cd').value.trim())m='Preencha todos os campos.';
+ else if(!/^(?=.*\d)(?=.*[^\w\s]).{8,}$/.test(document.getElementById('cs').value))m='A senha precisa de 8 caracteres, com número e símbolo.';
+ else if(!document.getElementById('ct').checked)m='Aceite os termos para criar a conta.';
+ e.textContent=m;e.style.display=m?'block':'none';
+ if(!m)go()};
+
+</script>
+<script src="/api.js"></script>
+</body>
+</html>
